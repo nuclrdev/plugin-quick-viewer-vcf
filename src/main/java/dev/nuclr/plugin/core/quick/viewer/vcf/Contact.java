@@ -104,7 +104,7 @@ final class Contact {
 		}
 		for (Url u : card.getUrls()) {
 			if (notBlank(u.getValue())) {
-				fields.add(new Field(Kind.LINK, label(u.getType(), tr("field.website")), u.getValue().trim(), true));
+				fields.add(new Field(Kind.LINK, label(u.getType() != null ? u.getType().getValue() : null, tr("field.website")), u.getValue().trim(), true));
 			}
 		}
 		for (Address a : card.getAddresses()) {
